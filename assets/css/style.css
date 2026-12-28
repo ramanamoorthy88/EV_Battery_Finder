@@ -1,182 +1,862 @@
 
+/* =====================================================
+   EV BATTERY FINDER - COMPLETE FUTURISTIC 3D THEME
+   Modern Design + 3D Animation + Responsive Layout
+===================================================== */
+
+/* ROOT COLORS */
+:root {
+    --primary: #087f5b;
+    --dark: #073b32;
+    --green: #20c997;
+    --light: #e6fff4;
+    --background: #f3f8f6;
+    --white: #ffffff;
+    --text: #26332f;
+    --shadow: 0 10px 30px rgba(0,70,50,0.10);
+}
+
+/* GLOBAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f7f6;
-    color: #222;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(-45deg,#e9fff5,#d4f8e8,#f0fff9,#c9f5e2);
+    background-size: 400% 400%;
+    animation: energyBackground 15s ease infinite,
+               pageEntrance .8s ease;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
+@keyframes energyBackground {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes pageEntrance {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
 header {
-    background: #123c35;
+    background: linear-gradient(110deg,#052e26,#087f5b);
     color: white;
     padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    position: relative;
+    z-index: 10;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: .3s ease;
+}
+
+nav a:hover {
+    color: #70ffc5;
+    transform: translateY(-3px);
+    text-shadow: 0 0 12px #7dffd0;
 }
 
 .register {
-    background: #20a36b;
-    padding: 10px 15px;
-    border-radius: 5px;
+    background: var(--green);
+    padding: 10px 18px;
+    border-radius: 25px;
 }
 
+/* HERO SECTION */
 .hero {
-    background: #dff5e9;
+    position: relative;
+    overflow: hidden;
     text-align: center;
-    padding: 75px 20px;
+    padding: 100px 20px;
+    background:
+        radial-gradient(circle at 15% 20%,#8fffd1 0,transparent 30%),
+        radial-gradient(circle at 85% 80%,#73e9bd 0,transparent 28%),
+        linear-gradient(135deg,#d9fff0,#a7efd0,#eafff5);
+    background-size: 200% 200%;
+    animation: heroEnergy 9s ease infinite;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+@keyframes heroEnergy {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(20,180,120,.12);
+    pointer-events: none;
+    box-shadow:
+        inset -15px -15px 30px rgba(0,100,60,.12),
+        10px 20px 40px rgba(0,100,60,.10);
+    animation: floatingOrb 7s ease-in-out infinite;
+}
+
+.hero::before {
+    width: 250px;
+    height: 250px;
+    top: -90px;
+    left: -60px;
+}
+
+.hero::after {
+    width: 200px;
+    height: 200px;
+    bottom: -80px;
+    right: -50px;
+    animation-delay: 2s;
+}
+
+@keyframes floatingOrb {
+    0%,100% {
+        transform: translate3d(0,0,0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(15px,-25px,35px) rotate(12deg);
+    }
 }
 
 .hero h1 {
-    font-size: 38px;
-    color: #123c35;
+    position: relative;
+    font-size: clamp(30px,5vw,48px);
+    color: var(--dark);
     margin-bottom: 15px;
+    font-weight: 800;
+    text-shadow: 0 5px 15px rgba(0,80,50,.15);
+    animation: slideUp .8s ease,
+               titleFloat 3s ease-in-out infinite;
 }
 
 .hero p {
-    margin-bottom: 25px;
+    position: relative;
+    font-size: 18px;
+    margin-bottom: 28px;
+    color: #315d4d;
+    animation: slideUp 1s ease;
+}
+
+@keyframes titleFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* SEARCH BOX */
+.search-box {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    animation: slideUp 1.2s ease;
 }
 
 .search-box input {
-    width: 350px;
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    width: min(450px,100%);
+    padding: 15px 20px;
+    border: 2px solid #c5e8d8;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+    transition: .3s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px rgba(8,127,91,.2);
 }
 
 .search-box button {
-    padding: 14px 25px;
-    background: #168653;
+    padding: 14px 30px;
+    background: var(--primary);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 30px;
+    font-weight: bold;
     cursor: pointer;
 }
 
+.search-box button:hover {
+    background: var(--dark);
+    transform: scale(1.05);
+}
+
+/* BATTERY SECTION */
 .battery-section {
-    padding: 45px 7%;
+    padding: 65px 7%;
 }
 
 .battery-section h2 {
     text-align: center;
-    margin-bottom: 30px;
-    color: #123c35;
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 40px;
+    animation: headingGlow 3s ease-in-out infinite;
+}
+
+@keyframes headingGlow {
+    0%,100% { text-shadow: 0 0 0 transparent; }
+    50% { text-shadow: 0 0 15px rgba(32,201,151,.35); }
 }
 
 .battery-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 28px;
 }
 
+/* BATTERY CARDS */
 .battery-card {
+    position: relative;
+    overflow: hidden;
     background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #e2f0e9;
+    box-shadow: var(--shadow);
+    transition: transform .4s ease,box-shadow .4s ease;
+    animation: cardAppear .8s ease both;
+}
+
+.battery-card::before {
+    content: "⚡";
+    display: block;
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: var(--green);
+    filter: drop-shadow(0 8px 5px rgba(220,110,20,.25));
+    animation: batteryFloat 2.8s ease-in-out infinite;
+}
+
+.battery-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 35px rgba(0,100,65,.18);
 }
 
 .battery-card h3 {
     margin-bottom: 15px;
-    color: #168653;
+    color: var(--primary);
+    font-size: 20px;
 }
 
 .battery-card p {
     margin: 12px 0;
+    color: #53635c;
+    font-size: 15px;
 }
 
 .battery-card .price {
     margin-top: 20px;
     color: #e47720;
+    font-size: 23px;
+    font-weight: 800;
 }
 
-footer {
-    background: #123c35;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
+@keyframes batteryFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
-@media (max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    nav a {
-        margin: 5px;
-    }
-
-    .search-box input {
-        width: 100%;
-    }
-}
-
+/* FORMS */
 .form-container {
-    max-width: 450px;
-    margin: 40px auto;
-    padding: 30px;
+    max-width: 470px;
+    width: 92%;
+    margin: 50px auto;
+    padding: 35px;
     background: white;
-    border-radius: 10px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e1eee7;
+    animation: slideUp .7s ease;
 }
 
 .form-container h2 {
     text-align: center;
-    color: #123c35;
+    color: var(--dark);
     margin-bottom: 25px;
+    font-size: 27px;
 }
 
 .form-container label {
     display: block;
     margin: 15px 0 7px;
-    font-weight: bold;
+    font-weight: 600;
+    color: #315d4d;
 }
 
-.form-container input {
+.form-container input,
+.form-container select,
+.form-container textarea {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 13px;
+    border: 1px solid #cbded4;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+    background: #fbfefc;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(8,127,91,.15);
 }
 
 .form-container button {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     margin: 20px 0;
-    background: #168653;
+    background: linear-gradient(120deg,#087f5b,#20c997);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
 }
 
 .form-container button:hover {
-    background: #123c35;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(8,127,91,.25);
 }
 
 .form-container p {
     text-align: center;
+    margin-top: 12px;
 }
 
+.form-container a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* BUTTONS */
+button,
+.btn {
+    transition: .3s ease;
+    box-shadow: 0 5px 15px rgba(0,130,85,.15);
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,180,110,.25);
+}
+
+/* LINKS */
+a {
+    transition: .3s ease;
+}
+
+/* MESSAGES */
 .message {
     color: #d12b2b;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 8px;
     margin-bottom: 15px;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th {
+    background: var(--dark);
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e7eee9;
+}
+
+tr:hover td {
+    background: #effbf5;
+}
+
+/* GENERAL INPUTS */
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline-color: var(--primary);
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(110deg,#052e26,#087f5b);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+/* =====================================================
+   USER DASHBOARD - FUTURISTIC 3D DESIGN
+===================================================== */
+
+.user-dashboard {
+    background: #effaf5;
+}
+
+.user-hero {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 65px 8%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 650px;
+}
+
+.energy-label {
+    display: inline-block;
+    color: #087f5b;
+    background: rgba(255,255,255,.65);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.user-hero h1 {
+    margin-top: 18px;
+    font-size: clamp(30px,4vw,48px);
+}
+
+.user-hero .hero-subtitle {
+    margin-top: 8px;
+    color: #315d4d;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(120deg,#087f5b,#20c997);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0,100,70,.2);
+}
+
+.hero-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,150,100,.35);
+}
+
+/* 3D BATTERY ILLUSTRATION */
+.hero-battery {
+    position: relative;
+    width: 260px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.battery-3d {
+    position: relative;
+    z-index: 2;
+    animation: floatingBattery 3.5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.battery-top {
+    width: 55px;
+    height: 15px;
+    background: linear-gradient(90deg,#b4ffe0,#20c997);
+    margin: auto;
+    border-radius: 5px 5px 0 0;
+    box-shadow: 0 0 15px #20c997;
+}
+
+.battery-body {
+    position: relative;
+    width: 110px;
+    height: 155px;
+    overflow: hidden;
+    border: 5px solid #087f5b;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#fff,#a5f3cf);
+    box-shadow:
+        12px 15px 25px rgba(0,70,50,.25),
+        inset -8px -8px 15px rgba(0,100,70,.15);
+    transform: rotateY(-18deg) rotateX(8deg);
+}
+
+.battery-charge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    background: linear-gradient(0deg,#087f5b,#20c997,#a5ffda);
+    border-radius: 0 0 10px 10px;
+    animation: chargePulse 3s ease-in-out infinite alternate;
+}
+
+.battery-lightning {
+    position: absolute;
+    top: 30%;
+    left: 30%;
+    z-index: 2;
+    color: white;
+    font-size: 42px;
+    filter: drop-shadow(0 0 10px white);
+    animation: lightningGlow 1.5s ease-in-out infinite alternate;
+}
+
+.battery-platform {
+    position: absolute;
+    bottom: 15px;
+    width: 180px;
+    height: 35px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,rgba(0,120,75,.35),transparent 70%);
+    filter: blur(5px);
+}
+
+.energy-ring {
+    position: absolute;
+    border: 2px solid rgba(8,127,91,.35);
+    border-radius: 50%;
+    width: 190px;
+    height: 75px;
+    transform: rotate(-25deg);
+    animation: ringSpin 7s linear infinite;
+}
+
+.ring-two {
+    width: 220px;
+    height: 100px;
+    transform: rotate(35deg);
+    border-color: rgba(32,201,151,.5);
+    animation-direction: reverse;
+}
+
+/* DASHBOARD HEADING */
+.dashboard-section {
+    padding-top: 65px;
+}
+
+.dashboard-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-heading span {
+    color: #087f5b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.dashboard-heading h2 {
+    color: #073b32;
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+.dashboard-heading p {
+    color: #65766d;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-grid {
+    perspective: 1200px;
+}
+
+.dashboard-card {
+    padding: 30px;
+    min-height: 290px;
+    border-radius: 22px;
+    border: 1px solid rgba(32,201,151,.25);
+    background: linear-gradient(145deg,#fff,#effff7);
+    box-shadow:
+        0 12px 25px rgba(0,70,50,.08),
+        inset 0 1px 2px white;
+    transform-style: preserve-3d;
+    transition: transform .5s,box-shadow .5s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-12px) rotateX(5deg) rotateY(-5deg);
+    box-shadow:
+        0 25px 45px rgba(0,90,60,.18),
+        0 0 20px rgba(32,201,151,.2);
+}
+
+.dashboard-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#d4ffeb,#8ce9bd);
+    box-shadow: 5px 8px 15px rgba(0,100,60,.15);
+    transform: translateZ(30px);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.card-tag {
+    display: inline-block;
+    margin-top: 20px;
+    color: #087f5b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dashboard-card h3 {
+    margin-top: 8px;
+    color: #073b32;
+}
+
+.dashboard-card p {
+    color: #62746a;
+    margin: 12px 0;
+}
+
+.dashboard-number {
+    font-size: 43px;
+    font-weight: 900;
+    color: #087f5b;
+    text-shadow: 0 4px 12px rgba(32,201,151,.2);
+}
+
+.dashboard-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #087f5b;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.dashboard-link:hover {
+    color: #20c997;
+    transform: translateX(6px);
+}
+
+.dashboard-bottom {
+    text-align: center;
+    margin-top: 55px;
+    color: #688276;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.pulse-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20c997;
+    margin-right: 8px;
+    box-shadow: 0 0 12px #20c997;
+    animation: dotPulse 1.5s infinite;
+}
+
+/* DASHBOARD ANIMATIONS */
+@keyframes floatingBattery {
+    0%,100% {
+        transform: translateY(0) rotateY(-8deg);
+    }
+    50% {
+        transform: translateY(-18px) rotateY(8deg);
+    }
+}
+
+@keyframes chargePulse {
+    from { height: 55%; }
+    to { height: 90%; }
+}
+
+@keyframes lightningGlow {
+    from { filter: drop-shadow(0 0 4px white); }
+    to { filter: drop-shadow(0 0 15px white); }
+}
+
+@keyframes ringSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+@keyframes iconFloat {
+    0%,100% { transform: translateY(0) translateZ(30px); }
+    50% { transform: translateY(-7px) translateZ(40px); }
+}
+
+@keyframes dotPulse {
+    50% { opacity: .35; transform: scale(.7); }
+}
+
+/* GENERAL ANIMATIONS */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width:700px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 4px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+
+    .battery-section {
+        padding: 40px 5%;
+    }
+
+    .form-container {
+        padding: 25px 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .user-hero {
+        flex-direction: column;
+        padding: 55px 20px;
+    }
+
+    .hero-battery {
+        margin-top: 20px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 27px;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
